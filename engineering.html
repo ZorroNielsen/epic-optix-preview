@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Engineering — Epic Optix</title>
+  <meta name="description" content="Epic Optix is an optical engineering company headquartered in Annapolis, Maryland.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/three.module.js",
+        "three/addons/": "./js/vendor/three/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="page-eng">
+
+  <!-- 3D lens (fixed, driven by scroll) -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="bar__brand" href="index.html" aria-label="Epic Optix — home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="7" y="7" width="18" height="18" rx="4.5" transform="rotate(45 16 16)" fill="#1f9be0"/>
+        <circle cx="13.6" cy="13.6" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/>
+      </svg>
+      <span class="bar__name">epic optix</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="optics.html">Optics</a>
+      <a href="development.html">In development</a>
+      <a href="engineering.html" aria-current="page">Engineering</a>
+    </nav>
+    <a class="btn bar__cta" href="contact.html">Contact</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="optics.html">Optics</a></li>
+      <li><a href="development.html">In development</a></li>
+      <li><a href="engineering.html" aria-current="page">Engineering</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ol>
+  </nav>
+
+  <main class="page">
+
+    <section class="page-head about" data-pose="page-eng">
+      <h1 class="giant">Engineering</h1>
+      <p class="statement statement--sm" data-words>
+        Epic Optix is an optical engineering company headquartered in Annapolis, Maryland. <span class="muted">We design unique optical solutions to difficult problems, and build them on common components so they reach you at a fair price.</span>
+      </p>
+      <div class="facts">
+        <div class="reveal"><h2 class="label-h">Optical design</h2><p>Lens systems engineered from first principles for performance at the edge of the field.</p></div>
+        <div class="reveal"><h2 class="label-h">Opto-mechanical</h2><p>Robust optical engines and housings built for harsh environments.</p></div>
+        <div class="reveal"><h2 class="label-h">Electronics</h2><p>Sensors, displays and processing integrated into one system.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="foot__word" aria-hidden="true">epic optix</div>
+    <div class="foot__cols">
+      <div><span class="foot__h">Optics</span><a href="optics.html">CQB50°</a><a href="optics.html">CQB40</a><a href="development.html">Binocular housings</a></div>
+      <div><span class="foot__h">Company</span><a href="engineering.html">Engineering</a><a href="development.html">In development</a><a href="contact.html">Contact</a></div>
+      <div><span class="foot__h">Annapolis, MD</span><p>71 Old Mill Bottom Road N<br>Suite 101, MD 21409</p></div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Epic Optix, Inc. All rights reserved.</span>
+      <span>Inspiring brilliance, illuminating technology.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -28,6 +28,9 @@ const POSES = {
   'hidden':         { x: 0,     y: -0.3,  s: 0.6,  rx: 0.1,   ry: -1.2,  scan: 1,    vis: 0 },
   'about':          { x: 0.62,  y: -0.06,  s: 0.6 , rx: 0.12,  ry: -0.75, scan: 0.4,  vis: 1 },
   'outro':          { x: 0,     y: 0.08,  s: 1.05, rx: 0.12,  ry: -0.45, scan: 0,    vis: 1 },
+  // sub pages
+  'page-optics':    { x: 0.5,   y: 0.12,  s: 0.68, rx: 0.16,  ry: -0.7,  scan: 0.45, vis: 1 },
+  'page-eng':       { x: 0.64,  y: -0.28, s: 0.55, rx: 0.12,  ry: -0.75, scan: 0.4,  vis: 1 },
 };
 const KEYS = Object.keys(POSES.hero);
 
@@ -38,6 +41,8 @@ const NARROW = {
   'optics-head':    { vis: 0 },
   'cap-head':       { vis: 0 },
   'about':          { vis: 0 },
+  'page-eng':       { vis: 0 },
+  'page-optics':    { y: 0.4, s: 0.95 },
   'cap-clarity':    { y: 0.2 },
   'cap-light':      { y: 0.2 },
   'cap-durability': { y: 0.2 },
@@ -57,25 +62,15 @@ function poseFor(name) {
 /* ---------- small UI ---------- */
 const root = document.documentElement;
 
-// Local time in Annapolis
-const clock = document.getElementById('clock');
-const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-function tick() {
-  const parts = fmt.formatToParts(new Date());
-  const get = (t) => parts.find((p) => p.type === t)?.value ?? '';
-  clock.textContent = `${get('timeZoneName')} ${get('hour')}:${get('minute')} ${get('dayPeriod').toLowerCase()}`;
-}
-tick();
-setInterval(tick, 15000);
-
 // Menu
 const menuBtn = document.querySelector('.bar__menu');
 function setMenu(open) {
+  if (!menuBtn) return;
   root.classList.toggle('menu-open', open);
   menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.textContent = open ? 'Close' : 'Menu';
 }
-menuBtn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+menuBtn?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
 document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
@@ -125,7 +120,7 @@ document.querySelectorAll('[data-yt]').forEach((btn) => {
 
 // Contact form (not wired to a backend yet)
 const form = document.getElementById('contact-form');
-form.addEventListener('submit', (e) => {
+form?.addEventListener('submit', (e) => {
   e.preventDefault();
   const note = document.getElementById('form-note');
   if (!form.checkValidity()) { note.textContent = 'Please add your name and a valid email.'; return; }
@@ -195,8 +190,6 @@ function updateSticky(y) {
     if (s.el.dataset.active === String(i)) continue;
     s.el.dataset.active = String(i);
     s.items.forEach((it) => it.classList.toggle('is-active', Number(it.dataset.i) === i));
-    const count = s.el.querySelector('#cap-count');
-    if (count) count.textContent = `[ 0${i + 1} / 0${s.n} ]`;
   }
 }
 
@@ -213,18 +206,20 @@ function updateWords() {
 // Hero ghost wordmark parallax
 const ghost = document.querySelector('.hero__ghost');
 function updateGhost(y) {
-  if (y < window.innerHeight * 1.2) ghost.style.setProperty('--ghost-y', `${y * 0.25}px`);
+  if (ghost && y < window.innerHeight * 1.2) ghost.style.setProperty('--ghost-y', `${y * 0.25}px`);
 }
 
 /* ---------- loader ---------- */
 const loaderNum = document.getElementById('loader-num');
 let loadShown = 0;
 let loadTarget = 70;
-let loaded = false;
+let loaded = !loaderNum; // pages without a loader are ready at once
+if (loaded) root.classList.add('is-loaded');
 function finishLoading() {
   loadTarget = 100;
 }
 (function count() {
+  if (!loaderNum) return;
   loadShown += (loadTarget - loadShown) * 0.08 + 0.2;
   if (loadShown >= 99.5 && loadTarget === 100) {
     loaderNum.textContent = '100';
@@ -250,7 +245,10 @@ const hasWebGL = (() => {
   try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 })();
 
-if (hasWebGL) {
+const wantsLens = canvas && document.querySelector('[data-pose]');
+if (!wantsLens) {
+  canvas?.remove();
+} else if (hasWebGL) {
   import('./lens.js')
     .then(({ createLens }) => {
       lens = createLens(canvas);
@@ -269,6 +267,7 @@ if (hasWebGL) {
 /* ---------- main loop ---------- */
 let last = performance.now();
 let introStart = 0;
+let lensShown = false;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -291,12 +290,13 @@ function frame(now) {
     mouse.y += (mouse.ty - mouse.y) * 0.05;
 
     lens.render(pose, {
-      damp: reduced ? 1 : 1 - Math.exp(-dt * 6),
+      damp: reduced || !lensShown ? 1 : 1 - Math.exp(-dt * 6), // first frame snaps into place
       mx: reduced ? 0 : mouse.x,
       my: reduced ? 0 : mouse.y,
       time: now / 1000,
       still: reduced,
     });
+    lensShown = true;
   }
   requestAnimationFrame(frame);
 }

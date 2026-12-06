@@ -4,7 +4,7 @@ EPIC OPTIX — WEB / WEBSITE
 CZ — Jak web nahrát
 -------------------
 1. Rozbal zip.
-2. Nahraj CELÝ obsah složky (index.html, style.css a složku js/) do kořene
+2. Nahraj CELÝ obsah složky (všech 5 .html stránek, style.css a složku js/) do kořene
    webhostingu (obvykle public_html/ nebo www/). Strukturu složek neměň.
 3. Hotovo. Není potřeba nic instalovat ani sestavovat (žádný build, žádný Node).
 
@@ -26,7 +26,7 @@ Pozor:
 EN — How to upload
 ------------------
 1. Unzip.
-2. Upload EVERYTHING in the folder (index.html, style.css and the js/ folder)
+2. Upload EVERYTHING in the folder (all 5 .html pages, style.css and the js/ folder)
    to the web root of the hosting (usually public_html/ or www/). Keep the
    folder structure as is.
 3. Done. Nothing to install or build.
@@ -46,7 +46,11 @@ Notes:
 
 Files
 -----
-index.html                 the page
+index.html                 home page
+optics.html                optics (CQB50°, CQB40, video)
+development.html           in development
+engineering.html           about / engineering
+contact.html               contact + form
 style.css                  styles
 js/main.js                 scroll animation, menu, form
 js/lens.js                 the 3D lens + point-cloud effect

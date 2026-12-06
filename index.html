@@ -20,52 +20,48 @@
   </script>
   <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body class="page-home">
 
-  <!-- Loader -->
   <div class="loader" aria-hidden="true">
-    <span class="mono">Calibrating optics</span>
+    <span class="loader__txt">Calibrating optics</span>
     <span class="loader__num" id="loader-num">0</span>
   </div>
 
   <!-- 3D lens (fixed, driven by scroll) -->
   <canvas id="gl" aria-hidden="true"></canvas>
 
-  <!-- Top bar -->
   <header class="bar">
-    <a class="bar__brand" href="#hero" aria-label="Epic Optix — home">
+    <a class="bar__brand" href="index.html" aria-label="Epic Optix — home">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="7" y="7" width="18" height="18" rx="4.5" transform="rotate(45 16 16)" fill="#1f9be0"/>
         <circle cx="13.6" cy="13.6" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/>
       </svg>
       <span class="bar__name">epic optix</span>
     </a>
-    <span class="bar__meta bar__meta--a"><i class="dot"></i>Wide-FOV Night Vision Optics</span>
-    <span class="bar__meta bar__meta--b">Optical Engineering — Annapolis, MD</span>
-    <span class="bar__meta bar__meta--c" id="clock">EST —</span>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="optics.html">Optics</a>
+      <a href="development.html">In development</a>
+      <a href="engineering.html">Engineering</a>
+    </nav>
+    <a class="btn bar__cta" href="contact.html">Contact</a>
     <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
-  <!-- Menu overlay -->
-  <nav class="menu" id="menu" aria-label="Main">
+  <nav class="menu" id="menu" aria-label="Mobile">
     <ol>
-      <li><a href="#optics"><span class="mono">01</span>Optics</a></li>
-      <li><a href="#capabilities"><span class="mono">02</span>Capabilities</a></li>
-      <li><a href="#lineup"><span class="mono">03</span>Lineup</a></li>
-      <li><a href="#development"><span class="mono">04</span>In development</a></li>
-      <li><a href="#engineering"><span class="mono">05</span>Engineering</a></li>
-      <li><a href="#contact"><span class="mono">06</span>Contact</a></li>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="optics.html">Optics</a></li>
+      <li><a href="development.html">In development</a></li>
+      <li><a href="engineering.html">Engineering</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ol>
   </nav>
 
   <main>
 
-    <!-- HERO -->
     <section class="hero" id="hero" data-pose="hero">
       <div class="hero__panel">
         <div class="hero__ghost" aria-hidden="true">epic optix</div>
-        <span class="mono hero__tag hero__tag--l">[ CQB50° ]</span>
-        <span class="mono hero__tag hero__tag--r">[ 50° FOV ]</span>
       </div>
       <div class="hero__foot">
         <h1 class="lead">
@@ -79,28 +75,24 @@
       </div>
     </section>
 
-    <!-- INTRO STATEMENT -->
     <section class="intro" id="intro" data-pose="intro" data-pose-offset="-0.45">
       <p class="statement" data-words>
         Most night vision lenses fall apart at the edges. <span class="muted">Ours were engineered not to — a wider view, more light and less weight, in the PVS-14 pattern you already run.</span>
       </p>
       <div class="intro__meta">
-        <span class="mono">[ Epic Optix · Optical engineering ]</span>
         <p>Designed in Annapolis, Maryland, by a team of optical, opto-mechanical and electronics engineers.</p>
       </div>
     </section>
 
-    <!-- OPTICS HEADER -->
     <section class="head" id="optics" data-pose="optics-head">
-      <div class="head__row"><span class="pill">1</span></div>
+      <div class="head__row"></div>
       <h2 class="giant reveal">Optics</h2>
       <div class="head__sub">
-        <span class="mono">■ The CQB50° lens system</span>
+        <span class="label">The CQB50° lens system</span>
         <p class="sub reveal">A wide-angle objective and eyepiece set for PVS-14 pattern devices. <span class="muted">Backwards compatible, lighter, and brighter than standard milspec optics.</span></p>
       </div>
     </section>
 
-    <!-- SPECS (sticky, 3 steps) -->
     <section class="specs sticky" data-steps="3" data-poses="spec-fov,spec-area,spec-weight">
       <div class="stage">
         <div class="arc">
@@ -116,29 +108,23 @@
             <line class="arc__std" x1="500" y1="500" x2="650.5" y2="86.5"/>
             <line class="arc__cqb" x1="500" y1="500" x2="314" y2="101"/>
             <line class="arc__cqb" x1="500" y1="500" x2="686" y2="101"/>
-            <text class="arc__txt" x="250" y="70" text-anchor="end">40° STANDARD</text>
+            <text class="arc__txt" x="250" y="70" text-anchor="end">40° standard</text>
             <text class="arc__txt arc__txt--a" x="750" y="70">50° CQB</text>
           </svg>
-          <div class="arc__labels mono">
-            <span data-i="0">[ Field of view ]</span>
-            <span data-i="1">[ Viewable area ]</span>
-            <span data-i="2">[ Weight ]</span>
-          </div>
           <div class="arc__hub" aria-hidden="true">
             <svg viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4" r="1.4"/><circle cx="15.2" cy="7" r="1.4"/><circle cx="15.2" cy="13" r="1.4"/><circle cx="10" cy="16" r="1.4"/><circle cx="4.8" cy="13" r="1.4"/><circle cx="4.8" cy="7" r="1.4"/></g></svg>
           </div>
         </div>
         <div class="specs__row">
-          <div class="spec" data-i="0"><b>50°</b><span class="mono">[ Field of view ]</span></div>
-          <div class="spec" data-i="1"><b>+25%</b><span class="mono">[ Viewable area ]</span></div>
-          <div class="spec" data-i="2"><b>~10 g</b><span class="mono">[ Lighter per eye ]</span></div>
+          <div class="spec" data-i="0"><b>50°</b><span class="label">Field of view</span></div>
+          <div class="spec" data-i="1"><b>+25%</b><span class="label">Viewable area</span></div>
+          <div class="spec" data-i="2"><b>~10 g</b><span class="label">Lighter per eye</span></div>
         </div>
       </div>
     </section>
 
-    <!-- CAPABILITIES (sticky, 4 steps) -->
     <section class="cap-head" id="capabilities" data-pose="cap-head">
-      <div class="head__row"><span class="pill">2</span></div>
+      <div class="head__row"></div>
       <h2 class="giant reveal">Capabilities</h2>
     </section>
 
@@ -150,10 +136,7 @@
           <li data-i="2">Durability</li>
           <li data-i="3">Compatibility</li>
         </ul>
-        <div class="cap__frame" aria-hidden="true">
-          <span class="mono cap__corner cap__corner--bl">[ CQB50° ]</span>
-          <span class="mono cap__corner cap__corner--br" id="cap-count">[ 01 / 04 ]</span>
-        </div>
+        <div class="cap__frame" aria-hidden="true"></div>
         <div class="cap__info">
           <div data-i="0"><b>Edge to edge</b><p>No visible fisheye or distortion in our testing. The image stays sharp across the full 50° field.</p></div>
           <div data-i="1"><b>+8–10%</b><p>More light transmission than standard milspec lenses. Optimized for P45 white phosphor tubes, and works with green.</p></div>
@@ -163,153 +146,12 @@
       </div>
     </section>
 
-    <!-- LINEUP -->
-    <section class="lineup" id="lineup" data-pose="hidden">
-      <div class="head__row"><span class="pill">3</span></div>
-      <h2 class="giant reveal">Lineup</h2>
-
-      <div class="cards">
-        <article class="card reveal">
-          <header class="card__top">
-            <span class="mono">[ 01 ]</span>
-            <span class="tag tag--live">Available</span>
-          </header>
-          <h3 class="card__name">CQB50°</h3>
-          <p class="card__lead">Wide FOV PVS-14 optics set. <span class="muted">The successor to the Boomslang 50.</span></p>
-          <svg class="card__draw" viewBox="0 0 420 150" aria-hidden="true">
-            <path d="M20 45h40v60H20zM60 35h30v80H60zM90 28h150v94H90zM240 33h60v84h-60zM300 26h14v98h-14z"/>
-            <path class="hatch" d="M104 28v94M116 28v94M128 28v94M140 28v94M152 28v94M164 28v94M176 28v94M188 28v94M200 28v94M212 28v94M224 28v94"/>
-            <path class="glass" d="M314 34 Q338 75 314 116"/>
-            <path class="axis" d="M8 75h400"/>
-            <text x="20" y="142">REAR</text><text x="360" y="142">OBJECTIVE</text>
-          </svg>
-          <dl class="specs-list">
-            <div><dt>Field of view</dt><dd>50°</dd></div>
-            <div><dt>Viewable area</dt><dd>+25% vs 40° optics</dd></div>
-            <div><dt>Light transmission</dt><dd>+8–10% vs milspec</dd></div>
-            <div><dt>Weight</dt><dd>~10 g lighter per eye</dd></div>
-            <div><dt>Sealing</dt><dd>IP68 / MIL-STD-810 immersion</dd></div>
-            <div><dt>Pattern</dt><dd>PVS-14, backwards compatible</dd></div>
-            <div><dt>Tubes</dt><dd>Optimized for P45 white phosphor</dd></div>
-            <div><dt>In the set</dt><dd>1× objective, 1× eyepiece with diopter</dd></div>
-            <div><dt>Warranty</dt><dd>5 years, dealer installed</dd></div>
-          </dl>
-          <a class="btn" href="#contact">Find a dealer</a>
-        </article>
-
-        <article class="card reveal">
-          <header class="card__top">
-            <span class="mono">[ 02 ]</span>
-            <span class="tag">Specs coming soon</span>
-          </header>
-          <h3 class="card__name">CQB40</h3>
-          <p class="card__lead">Class-leading edge-to-edge clarity. <span class="muted">Full specifications will be published soon.</span></p>
-          <svg class="card__draw" viewBox="0 0 420 150" aria-hidden="true">
-            <path d="M20 47h40v56H20zM60 38h30v74H60zM90 32h140v86H90zM230 36h60v78h-60zM290 30h14v90h-14z"/>
-            <path class="hatch" d="M104 32v86M116 32v86M128 32v86M140 32v86M152 32v86M164 32v86M176 32v86M188 32v86M200 32v86M212 32v86"/>
-            <path class="glass" d="M304 38 Q324 75 304 112"/>
-            <path class="axis" d="M8 75h400"/>
-            <text x="20" y="142">REAR</text><text x="350" y="142">OBJECTIVE</text>
-          </svg>
-          <dl class="specs-list specs-list--tbd">
-            <div><dt>Field of view</dt><dd>—</dd></div>
-            <div><dt>Light transmission</dt><dd>—</dd></div>
-            <div><dt>Weight</dt><dd>—</dd></div>
-            <div><dt>Pattern</dt><dd>—</dd></div>
-          </dl>
-          <a class="btn btn--ghost" href="#contact">Get notified</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- FILM -->
-    <section class="film" data-pose="hidden">
-      <button class="film__player" type="button" data-yt="453yW15yG5o" aria-label="Play video: CQB50° Lens System Overview">
-        <img src="https://i.ytimg.com/vi/453yW15yG5o/maxresdefault.jpg" alt="" loading="lazy"
-             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/453yW15yG5o/hqdefault.jpg'">
-        <span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      </button>
-      <div class="film__cap">
-        <span class="mono">[ Video ]</span>
-        <p>Next generation wide FOV lenses: CQB50° lens system overview. <span class="muted">By Cold Harbour Supply.</span></p>
-      </div>
-    </section>
-
-    <!-- IN DEVELOPMENT -->
-    <section class="dev" id="development" data-pose="hidden">
-      <div class="head__row"><span class="pill">4</span></div>
-      <h2 class="giant reveal">In development</h2>
-      <ol class="dev__list">
-        <li class="reveal">
-          <span class="mono">01</span>
-          <h3>Binocular housings</h3>
-          <p>Night vision binocular housings, in final development. Contact us to be first in line.</p>
-          <span class="tag tag--accent">Coming soon</span>
-        </li>
-        <li class="reveal">
-          <span class="mono">02</span>
-          <h3>Digital night vision binoculars</h3>
-          <p>A thin Gen3 image intensifier tube mated to a CMOS sensor. 20× in visible, 10× in night vision mode, OLED eyepieces, digital stabilization, built-in Wi-Fi and GPS.</p>
-          <span class="tag">Prototype</span>
-        </li>
-        <li class="reveal">
-          <span class="mono">03</span>
-          <h3>Multi-spectral camera</h3>
-          <p>Visible, NIR and FIR sensors behind a single objective lens, aligned and fused into one image. Small and light enough for UAVs, surface and ground vehicles.</p>
-          <span class="tag">Prototype</span>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ENGINEERING / ABOUT -->
-    <section class="about" id="engineering" data-pose="about" data-pose-offset="0.3">
-      <div class="head__row"><span class="pill">5</span></div>
-      <h2 class="giant reveal">Engineering</h2>
-      <p class="statement statement--sm" data-words>
-        Epic Optix is an optical engineering company headquartered in Annapolis, Maryland. <span class="muted">We design unique optical solutions to difficult problems, and build them on common components so they reach you at a fair price.</span>
-      </p>
-      <div class="facts">
-        <div class="reveal"><span class="mono">[ Optical design ]</span><p>Lens systems engineered from first principles for performance at the edge of the field.</p></div>
-        <div class="reveal"><span class="mono">[ Opto-mechanical ]</span><p>Robust optical engines and housings built for harsh environments.</p></div>
-        <div class="reveal"><span class="mono">[ Electronics ]</span><p>Sensors, displays and processing integrated into one system.</p></div>
-      </div>
-    </section>
-
-    <!-- OUTRO (lens returns) -->
     <section class="outro" data-pose="outro">
-      <span class="mono outro__l">[ Epic Optix ]</span>
-      <span class="mono outro__r">[ Inspiring brilliance ]</span>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact" data-pose="hidden">
-      <div class="contact__l">
-        <h2 class="lead">Dealer &amp; product inquiries. <span class="muted">Our team responds within two days.</span></h2>
-        <address class="mono">
-          Epic Optix, Inc.<br>
-          71 Old Mill Bottom Road N, Suite 101<br>
-          Annapolis, MD 21409
-        </address>
+      <p class="lead">Built for the edge of the field. <span class="muted">See the full lineup, or talk to us about your setup.</span></p>
+      <div class="outro__cta">
+        <a class="btn" href="optics.html">View the optics</a>
+        <a class="btn btn--ghost" href="contact.html">Contact us</a>
       </div>
-      <form class="form" id="contact-form" novalidate>
-        <label><span class="mono">Name</span><input name="name" autocomplete="name" required></label>
-        <label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span class="mono">Company</span><input name="company" autocomplete="organization"></label>
-        <label><span class="mono">Interested in</span>
-          <select name="interest">
-            <option>CQB50° optics</option>
-            <option>CQB40 optics</option>
-            <option>Binocular housings</option>
-            <option>Becoming a dealer</option>
-            <option>Something else</option>
-          </select>
-        </label>
-        <label class="form__wide"><span class="mono">Message</span><textarea name="message" rows="4"></textarea></label>
-        <div class="form__foot form__wide">
-          <button class="btn" type="submit">Send inquiry</button>
-          <p class="form__note mono" id="form-note" role="status"></p>
-        </div>
-      </form>
     </section>
 
   </main>
@@ -317,13 +159,13 @@
   <footer class="foot">
     <div class="foot__word" aria-hidden="true">epic optix</div>
     <div class="foot__cols">
-      <div><span class="mono">Optics</span><a href="#lineup">CQB50°</a><a href="#lineup">CQB40</a><a href="#development">Binocular housings</a></div>
-      <div><span class="mono">Company</span><a href="#engineering">Engineering</a><a href="#development">In development</a><a href="#contact">Contact</a></div>
-      <div><span class="mono">Annapolis, MD</span><p>71 Old Mill Bottom Road N<br>Suite 101, MD 21409</p></div>
+      <div><span class="foot__h">Optics</span><a href="optics.html">CQB50°</a><a href="optics.html">CQB40</a><a href="development.html">Binocular housings</a></div>
+      <div><span class="foot__h">Company</span><a href="engineering.html">Engineering</a><a href="development.html">In development</a><a href="contact.html">Contact</a></div>
+      <div><span class="foot__h">Annapolis, MD</span><p>71 Old Mill Bottom Road N<br>Suite 101, MD 21409</p></div>
     </div>
-    <div class="foot__base mono">
+    <div class="foot__base">
       <span>© 2026 Epic Optix, Inc. All rights reserved.</span>
-      <span>Inspiring brilliance — illuminating technology</span>
+      <span>Inspiring brilliance, illuminating technology.</span>
     </div>
   </footer>
 
