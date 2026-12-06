@@ -289,14 +289,21 @@ function frame(now) {
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
 
-    lens.render(pose, {
-      damp: reduced || !lensShown ? 1 : 1 - Math.exp(-dt * 6), // first frame snaps into place
-      mx: reduced ? 0 : mouse.x,
-      my: reduced ? 0 : mouse.y,
-      time: now / 1000,
-      still: reduced,
-    });
-    lensShown = true;
+    // if the lens ever fails, drop it rather than stopping the whole loop
+    try {
+      lens.render(pose, {
+        damp: reduced || !lensShown ? 1 : 1 - Math.exp(-dt * 6), // first frame snaps into place
+        mx: reduced ? 0 : mouse.x,
+        my: reduced ? 0 : mouse.y,
+        time: now / 1000,
+        still: reduced,
+      });
+      lensShown = true;
+    } catch (err) {
+      console.warn('3D lens stopped:', err);
+      lens = null;
+      canvas.remove();
+    }
   }
   requestAnimationFrame(frame);
 }

@@ -128,7 +128,8 @@ export function createLens(canvas) {
   let w = 1, h = 1;
 
   function resize() {
-    w = window.innerWidth; h = window.innerHeight;
+    // a hidden or not-yet-laid-out view can report 0, which would make the aspect Infinity/NaN
+    w = Math.max(1, window.innerWidth); h = Math.max(1, window.innerHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
