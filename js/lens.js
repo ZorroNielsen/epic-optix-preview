@@ -128,8 +128,9 @@ export function createLens(canvas) {
   let w = 1, h = 1;
 
   function resize() {
+    // size to the canvas itself (full screen on desktop, a panel on phones)
     // a hidden or not-yet-laid-out view can report 0, which would make the aspect Infinity/NaN
-    w = Math.max(1, window.innerWidth); h = Math.max(1, window.innerHeight);
+    w = Math.max(1, canvas.clientWidth || window.innerWidth); h = Math.max(1, canvas.clientHeight || window.innerHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -140,10 +141,7 @@ export function createLens(canvas) {
   // target: {x,y,s,rx,ry,scan,vis}; extra: {mx,my,time,damp}
   function render(target, extra) {
     const k = extra.damp;
-    for (const key of Object.keys(cur)) {
-      const kk = key === 'y' && extra.dampY !== undefined ? extra.dampY : k;
-      cur[key] += (target[key] - cur[key]) * kk;
-    }
+    for (const key of Object.keys(cur)) cur[key] += (target[key] - cur[key]) * k;
 
     if (cur.vis < 0.002) { renderer.clear(); return; }
 

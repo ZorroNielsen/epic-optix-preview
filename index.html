@@ -60,7 +60,7 @@
   <main>
 
     <section class="hero" id="hero" data-pose="hero">
-      <div class="hero__panel">
+      <div class="hero__panel" data-lens-slot="hero">
         <div class="hero__ghost" aria-hidden="true">epic optix</div>
       </div>
       <div class="hero__foot">
@@ -111,6 +111,7 @@
             <text class="arc__txt" x="250" y="70" text-anchor="end">40° standard</text>
             <text class="arc__txt arc__txt--a" x="750" y="70">50° CQB</text>
           </svg>
+          <div class="arc__lens" data-lens-slot="specs" aria-hidden="true"></div>
           <div class="arc__hub" aria-hidden="true">
             <svg viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4" r="1.4"/><circle cx="15.2" cy="7" r="1.4"/><circle cx="15.2" cy="13" r="1.4"/><circle cx="10" cy="16" r="1.4"/><circle cx="4.8" cy="13" r="1.4"/><circle cx="4.8" cy="7" r="1.4"/></g></svg>
           </div>
@@ -138,10 +139,10 @@
         </ul>
         <div class="cap__frame" aria-hidden="true"></div>
         <div class="cap__info">
-          <div data-i="0"><b>Edge to edge</b><p>No visible fisheye or distortion in our testing. The image stays sharp across the full 50° field.</p></div>
-          <div data-i="1"><b>+8–10%</b><p>More light transmission than standard milspec lenses. Optimized for P45 white phosphor tubes, and works with green.</p></div>
-          <div data-i="2"><b>IP68</b><p>Exceeds MILSPEC IP68 / MIL-STD-810 immersion testing, and comes in around 10&nbsp;g lighter per eye than US milspec optics.</p></div>
-          <div data-i="3"><b>PVS-14</b><p>Backwards compatible with every night vision system that uses PVS-14 pattern optics, from monoculars to binos and panning setups.</p></div>
+          <div data-i="0" data-t="Clarity"><b>Edge to edge</b><p>No visible fisheye or distortion in our testing. The image stays sharp across the full 50° field.</p></div>
+          <div data-i="1" data-t="Light"><b>+8–10%</b><p>More light transmission than standard milspec lenses. Optimized for P45 white phosphor tubes, and works with green.</p></div>
+          <div data-i="2" data-t="Durability"><b>IP68</b><p>Exceeds MILSPEC IP68 / MIL-STD-810 immersion testing, and comes in around 10&nbsp;g lighter per eye than US milspec optics.</p></div>
+          <div data-i="3" data-t="Compatibility"><b>PVS-14</b><p>Backwards compatible with every night vision system that uses PVS-14 pattern optics, from monoculars to binos and panning setups.</p></div>
         </div>
       </div>
     </section>
