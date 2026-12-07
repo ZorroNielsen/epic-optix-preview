@@ -28,6 +28,7 @@ const POSES = {
   'hidden':         { x: 0,     y: -0.3,  s: 0.6,  rx: 0.1,   ry: -1.2,  scan: 1,    vis: 0 },
   'about':          { x: 0.62,  y: -0.06,  s: 0.6 , rx: 0.12,  ry: -0.75, scan: 0.4,  vis: 1 },
   'outro':          { x: 0,     y: 0.08,  s: 1.05, rx: 0.12,  ry: -0.45, scan: 0,    vis: 1 },
+  'foot':           { x: 0,     y: 0.08,  s: 1.05, rx: 0.12,  ry: -0.45, scan: 0,    vis: 1 },
   // sub pages
   'page-optics':    { x: 0.5,   y: 0.12,  s: 0.68, rx: 0.16,  ry: -0.7,  scan: 0.45, vis: 1 },
   'page-eng':       { x: 0.64,  y: -0.28, s: 0.55, rx: 0.12,  ry: -0.75, scan: 0.4,  vis: 1 },
@@ -36,20 +37,22 @@ const KEYS = Object.keys(POSES.hero);
 
 // Overrides for narrow (phone) screens
 const NARROW = {
-  'hero':           { s: 0.9 },
-  'intro':          { vis: 0 },
-  'optics-head':    { vis: 0 },
-  'cap-head':       { vis: 0 },
-  'about':          { vis: 0 },
-  'page-eng':       { vis: 0 },
+  'hero':           { y: -0.02, s: 0.8 },
+  'intro':          { vis: 0, y: 1.3 },
+  'optics-head':    { vis: 0, y: 1.3 },
+  'cap-head':       { vis: 0, y: 1.3 },
+  'about':          { vis: 0, y: 1.3 },
+  'page-eng':       { vis: 0, y: 1.3 },
   'page-optics':    { y: 0.4, s: 0.95 },
-  'cap-clarity':    { y: 0.2 },
-  'cap-light':      { y: 0.2 },
-  'cap-durability': { y: 0.2 },
-  'cap-compat':     { y: 0.2 },
-  'spec-fov':       { y: -0.02 },
-  'spec-area':      { y: -0.02 },
-  'spec-weight':    { y: -0.02 },
+  'outro':          { y: -0.02, s: 0.72 },
+  'foot':           { vis: 0, y: 1.3 },
+  'cap-clarity':    { y: 0.02, s: 0.56 },
+  'cap-light':      { y: 0.02, s: 0.56 },
+  'cap-durability': { y: 0.02, s: 0.56 },
+  'cap-compat':     { y: 0.02, s: 0.56 },
+  'spec-fov':       { y: 0.06, s: 0.38 },
+  'spec-area':      { y: 0.06, s: 0.38 },
+  'spec-weight':    { y: 0.06, s: 0.38 },
 };
 const narrowQuery = window.matchMedia('(max-width: 900px)');
 function poseFor(name) {
@@ -130,18 +133,28 @@ form?.addEventListener('submit', (e) => {
 /* ---------- scroll → pose anchors ---------- */
 let holds = [];       // [{a, b, pose}] scrollY ranges where a pose is held
 let stickies = [];    // [{el, top, len, n, items}]
+// Phones: the lens is "docked" to a section and travels with the page between
+// sections (no fading in out of nowhere). [{a, b, holds}] scrollY ranges.
+let groups = [];
 
 function measure() {
   const vh = window.innerHeight;
   const sy = window.scrollY;
+  const narrow = narrowQuery.matches;
   holds = [];
   stickies = [];
+  groups = [];
   document.querySelectorAll('[data-pose]').forEach((el) => {
     const r = el.getBoundingClientRect();
     const top = r.top + sy;
     const center = top + r.height / 2 - vh / 2 + Number(el.dataset.poseOffset || 0) * vh;
     const half = Math.min(r.height, vh) * 0.18;
-    holds.push({ a: center - half, b: center + half, pose: poseFor(el.dataset.pose) });
+    const pose = poseFor(el.dataset.pose);
+    holds.push({ a: center - half, b: center + half, pose });
+    if (narrow && pose.vis > 0.5) {
+      const c = Math.max(0, center);
+      groups.push({ a: c, b: c, holds: [{ a: c, b: c, pose }] });
+    }
   });
   document.querySelectorAll('.sticky').forEach((el) => {
     const r = el.getBoundingClientRect();
@@ -149,23 +162,28 @@ function measure() {
     const n = Number(el.dataset.steps);
     const len = (r.height - vh) / n;
     const names = el.dataset.poses.split(',');
+    const own = [];
     names.forEach((name, i) => {
       const start = top + i * len;
-      holds.push({ a: start + len * 0.22, b: start + len * 0.78, pose: poseFor(name) });
+      const h = { a: start + len * 0.22, b: start + len * 0.78, pose: poseFor(name) };
+      holds.push(h);
+      own.push(h);
     });
+    if (narrow) groups.push({ a: top, b: top + r.height - vh, holds: own });
     stickies.push({ el, top, len, n, items: el.querySelectorAll('[data-i]') });
   });
   holds.sort((p, q) => p.a - q.a);
+  groups.sort((p, q) => p.a - q.a);
 }
 
 const smooth = (t) => t * t * (3 - 2 * t);
 const target = { ...POSES.hero };
 
-function poseAt(y) {
-  if (!holds.length) return poseFor('hero');
-  if (y <= holds[0].b) return holds[0].pose;
-  for (let i = 0; i < holds.length - 1; i++) {
-    const h = holds[i], nx = holds[i + 1];
+function poseAt(y, list = holds) {
+  if (!list.length) return poseFor('hero');
+  if (y <= list[0].b) return list[0].pose;
+  for (let i = 0; i < list.length - 1; i++) {
+    const h = list[i], nx = list[i + 1];
     if (y >= h.a && y <= h.b) return h.pose;
     if (y > h.b && y < nx.a) {
       const t = smooth((y - h.b) / (nx.a - h.b));
@@ -180,7 +198,40 @@ function poseAt(y) {
       return target;
     }
   }
-  return holds[holds.length - 1].pose;
+  return list[list.length - 1].pose;
+}
+
+// Phones: between two docked sections the lens rides along with the page.
+// Leaving, it scrolls away with its section, turning as it goes and dissolving
+// into the point cloud; arriving, it does the same in reverse. Scrolling back
+// up replays the exact same path, so it never just pops in.
+const HIDDEN = { ...POSES.hidden, vis: 0 };
+function dockedPose(y) {
+  if (!groups.length) return { pose: HIDDEN, g: null };
+  let g1 = null, g2 = null;
+  for (const g of groups) {
+    if (y >= g.a && y <= g.b) return { pose: poseAt(y, g.holds), g };
+    if (g.b < y) g1 = g; else if (!g2) g2 = g;
+  }
+  const vh = window.innerHeight;
+  const dOut = g1 ? y - g1.b : Infinity;
+  const dIn = g2 ? g2.a - y : Infinity;
+  const out = dOut <= dIn;
+  const g = out ? g1 : g2;
+  const dir = out ? 1 : -1;
+  const u = (out ? dOut : dIn) / vh;               // distance from the dock, in screens
+  const p = { ...poseAt(out ? g.b : g.a, g.holds) };
+  p.y += dir * 2 * u;                               // move exactly with the page
+  p.ry += dir * u * 1.6;                            // turn while travelling
+  p.rx += dir * u * 0.35;
+  p.scan = Math.max(p.scan, smooth(Math.min(1, u * 1.15)));
+  // short gaps: fade out just before the hand-over so both ends never show at once
+  if (g1 && g2) {
+    const half = (g2.a - g1.b) / 2 / vh;
+    const f0 = Math.max(0.1, half - 0.3);
+    p.vis *= 1 - smooth(Math.min(1, Math.max(0, (u - f0) / (half - f0))));
+  }
+  return { pose: p, g };
 }
 
 function updateSticky(y) {
@@ -268,6 +319,7 @@ if (!wantsLens) {
 let last = performance.now();
 let introStart = 0;
 let lensShown = false;
+let lastGroup;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -278,7 +330,15 @@ function frame(now) {
   updateGhost(y);
 
   if (lens) {
-    const base = poseAt(y);
+    let base, snap = false;
+    if (groups.length || narrowQuery.matches) {
+      const d = dockedPose(y);
+      base = d.pose;
+      snap = d.g !== lastGroup;                     // hand-over happens off screen: jump, don't glide
+      lastGroup = d.g;
+    } else {
+      base = poseAt(y);
+    }
     const pose = { ...base };
 
     // intro: assemble from the point cloud once the loader lifts
@@ -292,7 +352,8 @@ function frame(now) {
     // if the lens ever fails, drop it rather than stopping the whole loop
     try {
       lens.render(pose, {
-        damp: reduced || !lensShown ? 1 : 1 - Math.exp(-dt * 6), // first frame snaps into place
+        damp: reduced || !lensShown || snap ? 1 : 1 - Math.exp(-dt * 6), // first frame snaps into place
+        dampY: narrowQuery.matches ? 1 : undefined,   // phones: stay glued to the page
         mx: reduced ? 0 : mouse.x,
         my: reduced ? 0 : mouse.y,
         time: now / 1000,

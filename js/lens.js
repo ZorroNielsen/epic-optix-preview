@@ -140,7 +140,10 @@ export function createLens(canvas) {
   // target: {x,y,s,rx,ry,scan,vis}; extra: {mx,my,time,damp}
   function render(target, extra) {
     const k = extra.damp;
-    for (const key of Object.keys(cur)) cur[key] += (target[key] - cur[key]) * k;
+    for (const key of Object.keys(cur)) {
+      const kk = key === 'y' && extra.dampY !== undefined ? extra.dampY : k;
+      cur[key] += (target[key] - cur[key]) * kk;
+    }
 
     if (cur.vis < 0.002) { renderer.clear(); return; }
 

@@ -508,6 +508,21 @@ main, .foot { position: relative; }
   .foot__base { flex-direction: column; }
   .spec { padding: 4vh 6px 3vh; }
   .arc__txt { font-size: 26px; }
+
+  /* phone polish */
+  .bar { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .hero { min-height: 100svh; padding-top: calc(var(--bar-h) + 12px); }
+  .hero__panel { place-items: start center; padding-top: 5vh; min-height: 0; }
+  .hero__ghost { font-size: 19vw; }
+  .intro { padding: 10vh var(--pad) 6vh; gap: 4vh; }
+  .head, .cap-head { padding: 6vh var(--pad) 3vh; }
+  .specs .stage { justify-content: center; overflow: hidden; }
+  .arc { width: 136%; margin-left: -18%; }
+  .arc__txt { font-size: 22px; }
+  .cap__stage { align-items: stretch; padding-bottom: var(--pad); }
+  .cap__frame { height: auto; min-height: 0; }
+  .cap__info b { font-size: 34px; margin-bottom: 8px; }
+  .outro { height: 88svh; justify-content: space-between; padding-top: 10vh; }
 }
 @media (max-width: 560px) {
   .form { grid-template-columns: 1fr; }
